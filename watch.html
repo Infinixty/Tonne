@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ video.title }} · StreamNest{% endblock %}
+{% block content %}<div class="watch-layout"><section>
+<div class="player-wrap"><video id="videoPlayer" controls playsinline preload="metadata"><source src="{{ url_for('media', filename=video.filename) }}"></video></div>
+<h1 class="watch-title">{{ video.title }}</h1>
+<div class="watch-meta"><span>{{ video.username }} · {{ video.views + 1 }} views · {{ video.likes }} likes</span>
+{% if user %}<form method="post" action="{{ url_for('like', video_id=video.id) }}"><button class="like-button" type="submit">♡ Like{% if liked %}d{% endif %}</button></form>{% else %}<a class="like-button" href="{{ url_for('login') }}">Sign in to like</a>{% endif %}</div>
+<p class="description">{{ video.description or "No description provided." }}</p>
+</section><aside><h2>Up next</h2>{% for v in related %}<a class="related" href="{{ url_for('watch', video_id=v.id) }}"><div class="related-thumb">▶</div><div><strong>{{ v.title }}</strong><p>{{ v.username }}</p></div></a>{% else %}<p class="muted">More videos will show up here.</p>{% endfor %}</aside></div>{% endblock %}

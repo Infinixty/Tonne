@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#536dfe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tonne">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='tonne-icon-192.png') }}">
+  <title>{% block title %}Tonne{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">▶</span> Tonne</a>
+  <form class="search" action="{{ url_for('home') }}"><input name="q" value="{{ query|default('') }}" placeholder="Search videos"><button>Search</button></form>
+  <nav>
+    {% if user %}
+      <span class="welcome">Hi, {{ user.username }}</span>
+      <a class="nav-button" href="{{ url_for('upload') }}">＋ Upload</a>
+      <a href="{{ url_for('logout') }}">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="nav-button" href="{{ url_for('signup') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}<div class="notices">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer>Tonne · A learning project for sharing videos</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/static/sw.js").catch(() => {}));
+}
+</script>
+</body></html>

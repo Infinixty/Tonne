@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Explore · StreamNest{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">YOUR VIDEO CORNER</p><h1>Find your next<br><span>favorite video.</span></h1><p class="muted">Watch, upload, and share videos with your community.</p></div><div class="hero-art">▶</div></section>
+<div class="section-heading"><h2>{% if query %}Search results{% else %}Explore videos{% endif %}</h2><span>{{ videos|length }} videos</span></div>
+{% if videos %}
+<div class="video-grid">
+{% for v in videos %}
+<a class="video-card" href="{{ url_for('watch', video_id=v.id) }}">
+  <div class="thumb"><span>▶</span><small>{{ v.views }} views</small></div>
+  <div class="video-info"><div class="avatar">{{ v.username[0]|upper }}</div><div><h3>{{ v.title }}</h3><p>{{ v.username }} · {{ v.likes }} likes</p></div></div>
+</a>
+{% endfor %}
+</div>
+{% else %}<div class="empty"><div>📺</div><h3>No videos yet</h3><p>Be the first to upload something!</p>{% if user %}<a class="primary" href="{{ url_for('upload') }}">Upload a video</a>{% endif %}</div>{% endif %}
+{% endblock %}

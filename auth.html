@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ mode }} · StreamNest{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">WELCOME TO STREAMNEST</p><h1>{{ mode }}</h1><form method="post" class="stack">
+<label>Username<input name="username" minlength="3" maxlength="24" required autocomplete="username"></label>
+<label>Password<input type="password" name="password" minlength="8" required autocomplete="{% if mode == 'Sign in' %}current-password{% else %}new-password{% endif %}"></label>
+<button class="primary">{{ mode }}</button></form>
+<p class="muted">{% if mode == "Sign in" %}New here? <a href="{{ url_for('signup') }}">Create an account</a>{% else %}Already have an account? <a href="{{ url_for('login') }}">Sign in</a>{% endif %}</p></section>{% endblock %}
